@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Googtendo</title>
+        <link rel="stylesheet" href="/res/style.css">
+        <link rel="stylesheet" href="/res/businesscard.css">
+        <style>
+            #googtainer {
+                text-align: center;
+                padding: 1em;
+                perspective: 800px;
+            }
+
+            @keyframes googspin {
+                0% {
+                    transform: rotateY(0);
+                }
+
+                100% {
+                    transform: rotateY(360deg);
+                }
+            }
+
+            #googspin {
+                animation: googspin 10s linear infinite;
+            }
+
+            #theteam {
+                display: flex;
+                flex-flow: row wrap;
+                justify-content: center;
+                gap: 0.5em;
+            }
+        </style>
+    </head>
+    <body>
+        <div id="navbar"></div>
+        <script src="/res/navbar.js"></script>
+        <div id="main">
+            <h1>Welcome to Googtendo!</h1>
+
+            <div id="googtainer">
+                <img src="/res/soggy.jpg" width="512" height="512" id="googspin" alt="spinning goog">
+            </div>
+            <br>
+
+            <h2>What is Googtendo?</h2>
+            Googtendo is a group of developers making software primarily for Nintendo consoles.
+            Though as of right now we are only working on AuroraChat v7.
+
+            <h2>About AuroraChat</h2>
+            AuroraChat is a chatting app for various Nintendo Consoles (and some other platforms).
+            Check out AuC on <a href="https://db.universal-team.net/3ds/aurorachat-3ds" target="_blank">3DS Universal updater</a>, 
+            the <a href="/aurorachat" target="_blank">Web Client</a> or 
+            <a href="https://github.com/googtendo/aurorachat" target="_blank">one of it's many other clients</a>.
+
+            <h2>Meet the team!</h2>
+            <div id="theteam">
+                <div class="businesscard">
+                    <img src="/res/loaf.jpg" class="bc-pic" alt="loaf">
+                    <div class="bc-name">loaf0002</div>
+                    <div class="bc-info">
+                        Current owner of Googtendo and lead AuC dev. Hosts the VPS and currently does the most work on AuC. Ping for oneshot.
+                    </div>
+                </div>
+                <div class="businesscard">
+                    <img src="/res/jakubkwantowy.png" class="bc-pic" alt="kw">
+                    <div class="bc-name"><a href="https://jakubkwantowy.github.io/" target="_blank">JakubKwantowy</a></div>
+                    <div class="bc-info">
+                        Semi-Experienced C and NodeJS dev.
+                        Wrote the AuC v7 server aswell as the Web, Unix and 9x clients. Though not as active anymore, he occasionally contributes to the project. He also made this website (hi hi hello hiii).
+                    </div>
+                </div>
+                <div class="businesscard">
+                    <img src="/res/funtum.jpg" class="bc-pic" alt="funtum">
+                    <div class="bc-name">Funtum</div>
+                    <div class="bc-info">
+                        Main developer of the WiiU version of AuroraChat.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </body>
+</html>

@@ -1,5 +1,5 @@
 node_modules/
-www/
-res/
+# www/
+# res/
 package-lock.json
 config.js

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Googtendo - 404 Not Found</title>
+        <link rel="stylesheet" href="/res/style.css">
+        <style>
+            #evil {
+                cursor: pointer;
+            }
+
+            #wega {
+                position: fixed;
+                left: 0;
+                top: 0;
+                z-index: 3;
+                pointer-events: none;
+                animation: wega 4s linear 1s;
+            }
+
+            @keyframes wega {
+                0% {
+                    opacity: 100%;
+                }
+
+                100% {
+                    opacity: 0%;
+                }
+            }
+        </style>
+    </head>
+    <body>
+        <div id="navbar"></div>
+        <script src="/res/navbar.js"></script>
+        <div id="main">
+            <h1>404 Not Found</h1>
+            How did we get here?<br><br>
+            <img src="/res/404.webp" width="512" id="evil">
+        </div>
+        <script>
+            const evil = document.getElementById('evil')
+            evil.addEventListener('click', () => {
+                const wega = new Image()
+
+                wega.id = 'wega'
+                wega.src = '/res/wega.webp'
+
+                wega.style.width = `${window.innerWidth}px`
+                wega.style.height = `${window.innerHeight}px`
+
+                wega.addEventListener('animationend', () => {
+                    wega.remove()
+                })
+
+                wega.addEventListener('load', () => {
+                    const h = evil.height
+                    evil.src = '/res/wega.webp'
+                    evil.style.height = `${h}px`
+
+                    document.querySelector('#logo img').src = '/res/wega.webp'
+                    document.querySelector('#logo b').innerText = 'Wegatendo'
+                    for(const e of document.querySelectorAll('#navbar a')) {
+                        e.innerText = 'Wega'
+                    }
+                    document.querySelector('#main h1').innerText = '404 Wega'
+                })
+
+                document.body.append(wega)
+
+                if(document.getElementsByName('link').length == 0) {
+                    const link = document.createElement('link')
+                    link.rel = 'icon'
+                    link.href = '/res/wega.webp'
+                    document.head.append(link)
+                }
+
+                const sound = new Audio('/res/wega.mp3')
+                sound.play()
+            })
+        </script>
+    </body>
+</html>

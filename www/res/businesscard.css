@@ -1,0 +1,34 @@
+.businesscard {
+    width: 640px;
+    height: 400px;
+
+    grid-template: 96px auto / 96px auto;
+
+    display: grid;
+    background: #fed;
+    color: #005;
+}
+
+.bc-pic {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.bc-name {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 32px;
+}
+
+.bc-info {
+    padding: 0.5em;
+    grid-column: span 2;
+}
+
+.businesscard a:link, .businesscard a:visited {
+    color: #005;
+    text-decoration: none;
+}
