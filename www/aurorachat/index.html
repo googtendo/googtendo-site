@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Googtendo - About AuroraChat</title>
+        <link rel="stylesheet" href="/res/style.css">
+        <style>
+            #bulletin {
+                display: flex;
+                flex-flow: row wrap;
+                justify-content: left;
+                gap: 0.5em;
+                padding: 0 2em;
+                margin-bottom: 2em;
+            }
+
+            .bulletin-post {
+                width: fit-content;
+                border: 2px solid #fff;
+                padding: 0.5em;
+                font-size: 32px;
+            }
+
+            .bulletin-author {
+                font-size: 20px;
+                color: #aaa;
+            }
+
+            .bulletin-content {
+                margin: 0 0.5em;
+            }
+        </style>
+        <script>
+            window.addEventListener('load', () => {
+                const onlinespan = document.getElementById('stat-online')
+                const bulletindiv = document.getElementById('bulletin')
+
+                fetch('/api/auc-stats').then(r => r.json()).then(j => {
+                    onlinespan.innerText = j.onlinecount
+                })
+
+                fetch('/api/auc-general-bulletin').then(r => r.json()).then(j => {
+                    bulletindiv.innerHTML = ''
+                    for(const p of j.reverse()) {
+                        const postdiv = document.createElement('div')
+                        const authordiv = document.createElement('div')
+                        const contentdiv = document.createElement('div')
+
+                        postdiv.className = 'bulletin-post'
+
+                        authordiv.className = 'bulletin-author'
+                        authordiv.innerText = p.author
+            
+                        contentdiv.className = 'bulletin-content'
+                        contentdiv.innerText = p.content
+
+                        postdiv.append(authordiv, contentdiv)
+                        bulletindiv.append(postdiv)
+                    }
+                }, () => bulletindiv.innerText = 'It\'s empty...\nWhy not contribute?')
+            })
+        </script>
+    </head>
+    <body>
+        <div id="navbar"></div>
+        <script src="/res/navbar.js"></script>
+        <div id="main">
+            <h1>About AuroraChat</h1>
+            AuroraChat is a chatting app for various Nintendo Consoles (and some other platforms).
+
+            <h2>Where can i use AuroraChat?</h2>
+            AuroraChat v7 is available on various platforms, with both official and third party clients.
+            As of now, AuC is <i>officially</i> available on:
+            <ul>
+                <li><a href="https://github.com/googtendo/aurorachat-3ds" target="_blank">The Nintendo 3DS</a></li>
+                <li><a href="https://github.com/googtendo/aurorachat-wiiu" target="_blank">The Nintendo Wii U</a></li>
+                <li><a href="https://github.com/googtendo/aurorachat-switch" target="_blank">The Nintendo Switch</a></li>
+                <li><a href="https://github.com/googtendo/aurorachat-rust" target="_blank">Windows or Linux (with a GUI)</a></li>
+                <li><a href="https://github.com/googtendo/aurorachat-9x-v7" target="_blank">Windows 9x</a></li>
+                <li><a href="https://github.com/googtendo/aurorachat-unix" target="_blank">Linux, or any other POSIX-Compatible system with a terminal</a></li>
+                <li><a href="https://github.com/googtendo/aurorachat-python" target="_blank">Anything with a modern version of python</a></li>
+                <li><a href="/aurorachat-web" target="_blank">Your web browser</a></li>
+            </ul>
+
+            <h2>The v7 Protocol and Server</h2>
+            AuroraChat v7 implements it's own protocol that is open for use and can be implemented on anything. Both the server and clients are all open-soruce and allow anyone to freely host their own server instance, make a custom server or custom clients.
+
+            <h2>Googtendo AuC Server Stats</h2>
+            <b>Online Users</b> - <span id="stat-online"></span>
+
+            <h2>#general Bulletin Board</h2>
+            <div id="bulletin">
+                Loading...
+            </div>
+            And remember, YOU can be on there.
+        </div>
+    </body>
+</html>
